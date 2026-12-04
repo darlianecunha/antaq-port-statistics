@@ -3,6 +3,7 @@ message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Brazil Port Data: consolidated ANTAQ port statistics, 2010-2026"
 version: "1.0.1"
+doi: "10.5281/zenodo.23158267"
 license: ODbL-1.0
 url: "https://brazilportdata.com"
 authors:

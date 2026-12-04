@@ -2,7 +2,7 @@
 
 **Annual cargo, berthings and port times for 247 Brazilian port installations (public ports and private terminals), aggregated from ANTAQ's Estatístico Aquaviário with the same filter as the agency's public panel, so national totals match the official figures.**
 
-Version 1.0 · Darliane Ribeiro Cunha, PhD · [brazilportdata.com](https://brazilportdata.com) · ORCID [0000-0003-2548-1237](https://orcid.org/0000-0003-2548-1237)
+Version 1.0.1 · Darliane Ribeiro Cunha, PhD · [brazilportdata.com](https://brazilportdata.com) · ORCID [0000-0003-2548-1237](https://orcid.org/0000-0003-2548-1237)
 
 ## Why this dataset
 
@@ -32,6 +32,7 @@ All tables are in `data/`, UTF-8 CSV with a header row (one JSON file).
 Notes
 - *Installation* is the individual port or terminal (ANTAQ code). *Complex* groups every installation of a port area (e.g. the Itaqui complex includes the public port of Itaqui, Ponta da Madeira and Alumar).
 - Berthings count distinct berthing records with authorised cargo operations, so they are lower than ANTAQ's raw berthing counts, which include non-cargo calls.
+- **Known limitation, `cargo_by_navigation_2010_2026.csv`.** This file does not reconcile with `cargo_by_installation_2010_2026.csv`, `cargo_by_navigation_detail_2010_2026.csv` or `brazil_totals_2021_2025.json`, and is not covered by the statement that national totals match the official figures. For 2025, `longo_curso_t + cabotagem_t + vias_interiores_t` sums to 1,373.8 Mt against 1,402.7 Mt in `cargo_by_installation`. The three columns equal the installation total in only 740 of the 2,480 rows that exist in both files; 412 installation-year pairs of `cargo_by_installation` have no row here, and the file covers 224 installation codes against 247. Example, Santos 2025: cabotage is 5.24 Mt here and 14.20 Mt in the detail file. In about 500 rows `vias_interiores_t` equals the installation total, so that column should not be read as inland-waterway cargo. For navigation-type analysis use `cargo_by_navigation_detail_2010_2026.csv` (which also has "Apoio Portuário" and "Apoio Marítimo"; note that its "Apoio Portuário" total, 8.7 Mt in 2025, differs from the 0.31 Mt in `brazil_totals_2021_2025.json`).
 - Partner-country tonnage covers deep-sea navigation only. "Brasil" appears as origin or destination for cabotage and inland flows and is excluded from the partner rankings.
 
 
@@ -43,7 +44,7 @@ Notes
 
 ## How to cite
 
-> Cunha, D. R. (2026). *Brazil Port Data: consolidated ANTAQ port statistics, 2010-2026* (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23158268
+> Cunha, D. R. (2026). *Brazil Port Data: consolidated ANTAQ port statistics, 2010-2026* (Version 1.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23158267
 ## Quick start
 
 ```python
